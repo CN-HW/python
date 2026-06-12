@@ -1,0 +1,463 @@
+{
+    "namespaces": [
+        "sn-dljy"
+    ],
+    "deploy_base_dir": "/Ali",
+    "services": [],
+    "deploy_servers": {
+        "default": {
+            "host": "25.75.3.122",
+            "port": 22,
+            "user": "root",
+            "base_dir": "/data/filebrowser",
+            "description": "后端Jar包部署服务器"
+        }
+    },
+    "frontend_servers": {
+        "default": {
+            "host": "25.75.2.39",
+            "port": 10022,
+            "user": "root",
+            "nginx_path": "/usr/local/nginx/html",
+            "description": "前端Nginx服务器"
+        }
+    },
+    "service_deployments": {
+        "dataworks-main": {
+            "deployment_name": "dataworks-main-sn-dljytest-innet-hbgbsw",
+            "namespace": "sn-dljy"
+        },
+        "dataworks-scheduler": {
+            "deployment_name": "dataworks-scheduler-sn-dljytest-innet-6fjifw",
+            "namespace": "sn-dljy"
+        },
+        "fbs-analysis-in": {
+            "deployment_name": "fbs-analysis-in-sn-dljytest-innet-ezibiv",
+            "namespace": "sn-dljy"
+        },
+        "fbs-contract-in": {
+            "deployment_name": "fbs-contract-in-sn-dljytest-innet-n2ckrh",
+            "namespace": "sn-dljy"
+        },
+        "fbs-mambers-in": {
+            "deployment_name": "fbs-mambers-in-sn-dljytest-innet-qi0xl1",
+            "namespace": "sn-dljy"
+        },
+        "fbs-settlement-in": {
+            "deployment_name": "fbs-settlement-in-sn-dljytest-innet-5fw585",
+            "namespace": "sn-dljy"
+        },
+        "fbs-transaction-in": {
+            "deployment_name": "fbs-transaction-in-sn-dljytest-innet-8mam3k",
+            "namespace": "sn-dljy"
+        },
+        "px-accounting-in-province": {
+            "deployment_name": "px-accounting-in-province-sn-dljytest-innet-19wc02",
+            "namespace": "sn-dljy"
+        },
+        "px-basesystem-alarm": {
+            "deployment_name": "px-basesystem-alarm-sn-dljytest-innet-ra2o6r",
+            "namespace": "sn-dljy"
+        },
+        "px-basesystem-diagnosis": {
+            "deployment_name": "px-basesystem-diagnosis-sn-dljytest-innet-f7eott",
+            "namespace": "sn-dljy"
+        },
+        "px-basesystem-fileservice": {
+            "deployment_name": "px-basesystem-fileservice-sn-dljytest-innet-ne7qnz",
+            "namespace": "sn-dljy"
+        },
+        "px-basesystem-systemconfig": {
+            "deployment_name": "px-basesystem-systemconfig-sn-dljytest-innet-oau9ro",
+            "namespace": "sn-dljy"
+        },
+        "px-basesystem-systemmonitor": {
+            "deployment_name": "px-basesystem-systemmonitor-sn-dljytest-innet-u40e1t",
+            "namespace": "sn-dljy"
+        },
+        "px-certicover-qfg-deployment": {
+            "deployment_name": "px-certicover-qfg-deployment",
+            "namespace": "sn-dljy"
+        },
+        "px-common-authcenter": {
+            "deployment_name": "px-common-authcenter-sn-dljytest-innet-3243hr",
+            "namespace": "sn-dljy"
+        },
+        "px-common-authority": {
+            "deployment_name": "px-common-authority-sn-dljytest-innet-yfcwqv",
+            "namespace": "sn-dljy"
+        },
+        "px-common-certificate": {
+            "deployment_name": "px-common-certificate-sn-dljytest-innet-oew993",
+            "namespace": "sn-dljy"
+        },
+        "px-common-datafile": {
+            "deployment_name": "px-common-datafile-sn-dljytest-innet-4tj1il",
+            "namespace": "sn-dljy"
+        },
+        "px-common-dataquality": {
+            "deployment_name": "px-common-dataquality-sn-dljytest-innet-xg0y8d",
+            "namespace": "sn-dljy"
+        },
+        "px-common-defense": {
+            "deployment_name": "px-common-defense-sn-dljytest-innet-epwk9e",
+            "namespace": "sn-dljy"
+        },
+        "px-common-gateway": {
+            "deployment_name": "px-common-gateway-sn-dljytest-innet-svm0j0",
+            "namespace": "sn-dljy"
+        },
+        "px-common-habit": {
+            "deployment_name": "px-common-habit-sn-dljytest-innet-4ikn9d",
+            "namespace": "sn-dljy"
+        },
+        "px-common-identity": {
+            "deployment_name": "px-common-identity-sn-dljytest-innet-xu8tqh",
+            "namespace": "sn-dljy"
+        },
+        "px-common-ims": {
+            "deployment_name": "px-common-ims-sn-dljytest-innet-rigd6r",
+            "namespace": "sn-dljy"
+        },
+        "px-common-log": {
+            "deployment_name": "px-common-log-sn-dljytest-innet-xcpp0h",
+            "namespace": "sn-dljy"
+        },
+        "px-common-lr": {
+            "deployment_name": "px-common-lr-sn-dljytest-innet-znk760",
+            "namespace": "sn-dljy"
+        },
+        "px-common-message": {
+            "deployment_name": "px-common-message-sn-dljytest-innet-kj1irp",
+            "namespace": "sn-dljy"
+        },
+        "px-common-metadatamanager": {
+            "deployment_name": "px-common-metadatamanager-sn-dljytest-innet-ha59sx",
+            "namespace": "sn-dljy"
+        },
+        "px-common-monitor": {
+            "deployment_name": "px-common-monitor-sn-dljytest-innet-76edp5",
+            "namespace": "sn-dljy"
+        },
+        "px-common-mpush": {
+            "deployment_name": "px-common-mpush-sn-dljytest-innet-rtymwn",
+            "namespace": "sn-dljy"
+        },
+        "px-common-signature": {
+            "deployment_name": "px-common-signature-sn-dljytest-innet-t68br5",
+            "namespace": "sn-dljy"
+        },
+        "px-common-stategridconnected": {
+            "deployment_name": "px-common-stategridconnected-sn-dljytest-innet-1t2req",
+            "namespace": "sn-dljy"
+        },
+        "px-common-stategridconnectedassist": {
+            "deployment_name": "px-common-stategridconnectedassist-sn-dljytest-innet-5ujkbc",
+            "namespace": "sn-dljy"
+        },
+        "px-common-task": {
+            "deployment_name": "px-common-task-sn-dljytest-innet-bk5vi9",
+            "namespace": "sn-dljy"
+        },
+        "px-common-workflow": {
+            "deployment_name": "px-common-workflow-sn-dljytest-innet-dtpz6r",
+            "namespace": "sn-dljy"
+        },
+        "px-compliance-creditwarning": {
+            "deployment_name": "px-compliance-creditwarning-sn-dljytest-innet-98z876",
+            "namespace": "sn-dljy"
+        },
+        "px-compliance-icreditrating": {
+            "deployment_name": "px-compliance-icreditrating-sn-dljytest-innet-yveg02",
+            "namespace": "sn-dljy"
+        },
+        "px-compliance-icreditratingsc": {
+            "deployment_name": "px-compliance-icreditratingsc-sn-dljytest-innet-bnafir",
+            "namespace": "sn-dljy"
+        },
+        "px-compliance-marketanalyse": {
+            "deployment_name": "px-compliance-marketanalyse-sn-dljytest-innet-lir5cm",
+            "namespace": "sn-dljy"
+        },
+        "px-compliance-rewardpunishment": {
+            "deployment_name": "px-compliance-rewardpunishment-sn-dljytest-innet-hk7t0w",
+            "namespace": "sn-dljy"
+        },
+        "px-compliance-riskcontrol": {
+            "deployment_name": "px-compliance-riskcontrol-sn-dljytest-innet-6ze4zy",
+            "namespace": "sn-dljy"
+        },
+        "px-contract-extranet": {
+            "deployment_name": "px-contract-extranet-sn-dljytest-innet-fv5j98",
+            "namespace": "sn-dljy"
+        },
+        "px-contract-management": {
+            "deployment_name": "px-contract-management-sn-dljytest-innet-oril6h",
+            "namespace": "sn-dljy"
+        },
+        "px-dataanalysis": {
+            "deployment_name": "px-dataanalysis-sn-dljytest-innet-z3zv8r",
+            "namespace": "sn-dljy"
+        },
+        "px-digital-gateway": {
+            "deployment_name": "px-digital-gateway-sn-dljytest-innet-mu2z2v",
+            "namespace": "sn-dljy"
+        },
+        "px-digital-in": {
+            "deployment_name": "px-digital-in-sn-dljytest-innet-07iapm",
+            "namespace": "sn-dljy"
+        },
+        "px-fbsfd-in": {
+            "deployment_name": "px-fbsfd-in-sn-dljytest-innet-s1e7sw",
+            "namespace": "sn-dljy"
+        },
+        "px-fr-report-in": {
+            "deployment_name": "px-fr-report-in-sn-dljytest-innet-thtshq",
+            "namespace": "sn-dljy"
+        },
+        "px-kkpreview": {
+            "deployment_name": "px-kkpreview-sn-dljytest-innet-gxp57x",
+            "namespace": "sn-dljy"
+        },
+        "px-local-settle-in": {
+            "deployment_name": "px-local-settle-in-sn-dljytest-innet-t2msy9",
+            "namespace": "sn-dljy"
+        },
+        "px-nw-spotgoods": {
+            "deployment_name": "px-nw-spotgoods-sn-dljytest-innet-o3yc81",
+            "namespace": "sn-dljy"
+        },
+        "px-plan-province": {
+            "deployment_name": "px-plan-province-sn-dljytest-innet-a5dyjw",
+            "namespace": "sn-dljy"
+        },
+        "px-psgcc-spotgoods-auxiliary": {
+            "deployment_name": "px-psgcc-spotgoods-auxiliary-sn-dljytest-innet-2lm90o",
+            "namespace": "sn-dljy"
+        },
+        "px-psgcc-spotgoods": {
+            "deployment_name": "px-psgcc-spotgoods-sn-dljytest-innet-x911ok",
+            "namespace": "sn-dljy"
+        },
+        "px-qfg-in-sc": {
+            "deployment_name": "px-qfg-in-sc-sn-dljytest-innet-5pf7ge",
+            "namespace": "sn-dljy"
+        },
+        "px-retail-nw": {
+            "deployment_name": "px-retail-nw-sn-dljytest-innet-p4ydkm",
+            "namespace": "sn-dljy"
+        },
+        "px-service-icomprehensive": {
+            "deployment_name": "px-service-icomprehensive-sn-dljytest-innet-wbxcms",
+            "namespace": "sn-dljy"
+        },
+        "px-service-imemberregister": {
+            "deployment_name": "px-service-imemberregister-sn-dljytest-innet-2q55m4",
+            "namespace": "sn-dljy"
+        },
+        "px-service-imemberregister23": {
+            "deployment_name": "px-service-imemberregister23-sn-dljytest-innet-7y1dwg",
+            "namespace": "sn-dljy"
+        },
+        "px-service-imembershare": {
+            "deployment_name": "px-service-imembershare-sn-dljytest-innet-hbc11i",
+            "namespace": "sn-dljy"
+        },
+        "px-service-membermanage": {
+            "deployment_name": "px-service-membermanage-sn-dljytest-innet-p6zse0",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-baseinfocfg": {
+            "deployment_name": "px-settlement-baseinfocfg-sn-dljytest-innet-qwr8db",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-calcmaster": {
+            "deployment_name": "px-settlement-calcmaster-sn-dljytest-innet-4btlqi",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-calculate": {
+            "deployment_name": "px-settlement-calculate-sn-dljytest-innet-p1g144",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-common-baseinfo": {
+            "deployment_name": "px-settlement-common-baseinfo-sn-dljytest-innet-cfi5fw",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-energymanagement": {
+            "deployment_name": "px-settlement-energymanagement-sn-dljytest-innet-q90z7y",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-infpubgrid": {
+            "deployment_name": "px-settlement-infpubgrid-sn-dljytest-innet-11cr2e",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-infpubmein": {
+            "deployment_name": "px-settlement-infpubmein-sn-dljytest-innet-862zi7",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-meterdata": {
+            "deployment_name": "px-settlement-meterdata-sn-dljytest-innet-nrcktl",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-mlcontractdata": {
+            "deployment_name": "px-settlement-mlcontractdata-sn-dljytest-innet-2pjb28",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-mlcontractmarket": {
+            "deployment_name": "px-settlement-mlcontractmarket-sn-dljytest-innet-ljmmv3",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-publish": {
+            "deployment_name": "px-settlement-publish-sn-dljytest-innet-q7c39b",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-reportcenter": {
+            "deployment_name": "px-settlement-reportcenter-sn-dljytest-innet-17r8bd",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-resultdata": {
+            "deployment_name": "px-settlement-resultdata-sn-dljytest-innet-b49m31",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-rulecfg": {
+            "deployment_name": "px-settlement-rulecfg-sn-dljytest-innet-kpgcbr",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-spotdata": {
+            "deployment_name": "px-settlement-spotdata-sn-dljytest-innet-5wanse",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-spotmarket": {
+            "deployment_name": "px-settlement-spotmarket-sn-dljytest-innet-fqcvau",
+            "namespace": "sn-dljy"
+        },
+        "px-settlement-task": {
+            "deployment_name": "px-settlement-task-sn-dljytest-innet-4j25rv",
+            "namespace": "sn-dljy"
+        },
+        "px-spotgoods-province": {
+            "deployment_name": "px-spotgoods-province-sn-dljytest-innet-i100rz",
+            "namespace": "sn-dljy"
+        },
+        "px-spotgoods-standby": {
+            "deployment_name": "px-spotgoods-standby-sn-dljytest-innet-zeex8a",
+            "namespace": "sn-dljy"
+        },
+        "px-sx-ta-service-business": {
+            "deployment_name": "px-sx-ta-service-business-sn-dljytest-innet-lcow5q",
+            "namespace": "sn-dljy"
+        },
+        "px-sx-report-in": {
+            "deployment_name": "px-sx-report-in-sn-dljytest-innet-r7dray",
+            "namespace": "sn-dljy"
+        },
+        "px-trade-calculate": {
+            "deployment_name": "px-trade-calculate-sn-dljytest-innet-i7qkcv",
+            "namespace": "sn-dljy"
+        },
+        "px-trade-clearing": {
+            "deployment_name": "px-trade-clearing-sn-dljytest-innet-kcqt6w",
+            "namespace": "sn-dljy"
+        },
+        "px-trade-comprehensive": {
+            "deployment_name": "px-trade-comprehensive-sn-dljytest-innet-w0uusk",
+            "namespace": "sn-dljy"
+        },
+        "px-trade-config": {
+            "deployment_name": "px-trade-config-sn-dljytest-innet-wyhpht",
+            "namespace": "sn-dljy"
+        },
+        "px-trade-encrypt": {
+            "deployment_name": "px-trade-encrypt-sn-dljytest-innet-65qkhd",
+            "namespace": "sn-dljy"
+        },
+        "px-trade-extranet": {
+            "deployment_name": "px-trade-extranet-sn-dljytest-innet-aymkzd",
+            "namespace": "sn-dljy"
+        },
+        "px-trade-notice": {
+            "deployment_name": "px-trade-notice-sn-dljytest-innet-fopssr",
+            "namespace": "sn-dljy"
+        },
+        "px-trade-province": {
+            "deployment_name": "px-trade-province-sn-dljytest-innet-8qisob",
+            "namespace": "sn-dljy"
+        },
+        "px-unified-interface": {
+            "deployment_name": "px-unified-interface-sn-dljytest-innet-2x8knl",
+            "namespace": "sn-dljy"
+        },
+        "sn-d3-in": {
+            "deployment_name": "sn-d3-in-sn-dljytest-innet-6azoqn",
+            "namespace": "sn-dljy"
+        },
+        "sn-et-information-in": {
+            "deployment_name": "sn-et-information-in-sn-dljytest-innet-uiqlne",
+            "namespace": "sn-dljy"
+        },
+        "sn-et-market-in": {
+            "deployment_name": "sn-et-market-in-sn-dljytest-innet-m1lx3o",
+            "namespace": "sn-dljy"
+        },
+        "sn-et-safety-check": {
+            "deployment_name": "sn-et-safety-check-sn-dljytest-innet-2yt99j",
+            "namespace": "sn-dljy"
+        },
+        "sn-et-settlement-in": {
+            "deployment_name": "sn-et-settlement-in-sn-dljytest-innet-7arkyp",
+            "namespace": "sn-dljy"
+        },
+        "sn-et-spotgoods-province-in": {
+            "deployment_name": "sn-et-spotgoods-province-in-sn-dljytest-innet-g63fs2",
+            "namespace": "sn-dljy"
+        },
+        "sn-et-trade-in": {
+            "deployment_name": "sn-et-trade-in-sn-dljytest-innet-0z3z6x",
+            "namespace": "sn-dljy"
+        },
+        "sn-match-maker": {
+            "deployment_name": "sn-match-maker-sn-dljytest-innet-gyebk2",
+            "namespace": "sn-dljy"
+        },
+        "sn-retail-in": {
+            "deployment_name": "sn-retail-in-sn-dljytest-innet-b184fb",
+            "namespace": "sn-dljy"
+        },
+        "sn-trade-in": {
+            "deployment_name": "sn-trade-in-sn-dljytest-innet-r7dray",
+            "namespace": "sn-dljy"
+        },
+        "sn-virtual-power-plant": {
+            "deployment_name": "sn-virtual-power-plant-sn-dljytest-innet-wym2vz",
+            "namespace": "sn-dljy"
+        },
+        "sn-yx-in": {
+            "deployment_name": "sn-yx-in-sn-dljytest-innet-a4pud7",
+            "namespace": "sn-dljy"
+        },
+        "sx-database2mq": {
+            "deployment_name": "sx-database2mq-sn-dljytest-innet-xume6t",
+            "namespace": "sn-dljy"
+        },
+        "sx-localpowerplantsettlement-inline-sn-dljyte-zryrvu": {
+            "deployment_name": "sx-localpowerplantsettlement-inline-sn-dljyte-zryrvu",
+            "namespace": "sn-dljy"
+        },
+        "sx-localsettlement-inline": {
+            "deployment_name": "sx-localsettlement-inline-sn-dljytest-innet-dei0fm",
+            "namespace": "sn-dljy"
+        },
+        "sx-localtrade-inline": {
+            "deployment_name": "sx-localtrade-inline-sn-dljytest-innet-iqnsu4",
+            "namespace": "sn-dljy"
+        },
+        "sx-powersettlement-inline": {
+            "deployment_name": "sx-powersettlement-inline-sn-dljytest-innet-3trdoa",
+            "namespace": "sn-dljy"
+        },
+        "sx-spotgoods-month": {
+            "deployment_name": "sx-spotgoods-month-sn-dljytest-innet-snagdw",
+            "namespace": "sn-dljy"
+        }
+    }
+}

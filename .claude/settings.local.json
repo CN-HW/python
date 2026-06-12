@@ -1,0 +1,27 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Lenovo/Desktop/Ali/Ali/测试环境/k8s-tool-web/**)",
+      "Bash(python -c \"from app import get_pod_logs; print\\(get_pod_logs\\('test-pod', 'sn-dljy', 100, '2026-06-02 \\(09|10\\)'\\)\\)\")",
+      "Bash(python -m py_compile app.py)",
+      "Bash(python3 -m py_compile \"C:\\\\Users\\\\Lenovo\\\\Desktop\\\\Ali\\\\Ali\\\\测试环境\\\\k8s-tool-web\\\\app.py\")",
+      "Bash(python -m py_compile \"C:\\\\Users\\\\Lenovo\\\\Desktop\\\\Ali\\\\Ali\\\\测试环境\\\\k8s-tool-web\\\\app.py\")",
+      "Bash(curl -s -X POST http://localhost:8081/api/pods/restart -H \"Content-Type: application/json\" -d '{\"namespace\":\"sn-dljy\",\"pods\":[\"test-pod\"]}')",
+      "Bash(python app.py)",
+      "Bash(curl -s http://localhost:8081/)",
+      "Bash(curl -s http://localhost:8081/api/status)",
+      "Bash(curl -s http://localhost:8081/api/config)",
+      "Bash(mkdir -p \"C:\\\\Users\\\\Lenovo\\\\Desktop\\\\Ali\\\\Ali\\\\测试环境\\\\k8s-tool-web\\\\deps\")",
+      "Bash(pip download *)",
+      "Bash(python -m py_compile templates/index.html)",
+      "Bash(python -m py_compile k8s-tool-web/app.py)",
+      "Bash(curl *)",
+      "Bash(taskkill //F //IM python.exe)",
+      "Bash(netstat -ano)",
+      "Bash(taskkill //F //PID 2504)",
+      "Bash(python -c ' *)",
+      "Bash(sed -n '1064p' templates/index.html)",
+      "Bash(xxd)"
+    ]
+  }
+}

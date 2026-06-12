@@ -1,0 +1,5 @@
+{
+    "namespaces": ["sn-dljy"],
+    "deploy_base_dir": "/Ali",
+    "services": []
+}

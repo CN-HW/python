@@ -1,0 +1,2168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>交易平台测试环境微服务自动工具2.0</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --bg-primary: #0d0d0d;
+            --bg-secondary: #1a1a1a;
+            --bg-tertiary: #262626;
+            --text-primary: #f5f5f7;
+            --text-secondary: #8e8e93;
+            --accent-blue: #0a84ff;
+            --accent-green: #30d158;
+            --accent-red: #ff453a;
+            --accent-orange: #ff9f0a;
+            --accent-purple: #bf5af2;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Login Page */
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a2e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-container {
+            background: var(--bg-secondary);
+            border-radius: 24px;
+            padding: 40px;
+            width: 420px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff 0%, #8e8e93 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .login-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group { margin-bottom: 20px; }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            font-size: 15px;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(10,132,255,0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            background: var(--accent-blue);
+            color: white;
+            transition: all 0.3s;
+        }
+
+        .login-btn:hover { background: #0070ed; }
+
+        .login-error {
+            text-align: center;
+            color: var(--accent-red);
+            font-size: 13px;
+            margin-top: 15px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .login-error.show { opacity: 1; }
+
+        /* Main Page */
+        .main-page { padding-bottom: 40px; }
+
+        .header {
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #fff 0%, #8e8e93 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .nav-tab {
+            padding: 12px 28px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-tab:hover {
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+        }
+
+        .nav-tab.active {
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+            background: rgba(10, 132, 255, 0.15);
+        }
+
+        .logout-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 8px 16px;
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .logout-btn:hover {
+            border-color: var(--accent-red);
+            color: var(--accent-red);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section { display: none; }
+        .section.active { display: block; }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .controls-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        /* ComboBox (搜索框和选择框合并) */
+        .combobox-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .combobox-input {
+            width: 100%;
+            padding: 12px 16px;
+            padding-right: 40px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            font-size: 14px;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        .combobox-input:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 0 3px rgba(10,132,255,0.15);
+        }
+
+        .combobox-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .combobox-icon {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            pointer-events: none;
+            font-size: 12px;
+        }
+
+        .combobox-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: 4px;
+            background: var(--bg-secondary);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            max-height: 250px;
+            overflow-y: auto;
+            z-index: 1000;
+            display: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .combobox-dropdown.show {
+            display: block;
+        }
+
+        .combobox-item {
+            padding: 10px 16px;
+            cursor: pointer;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: background 0.2s;
+        }
+
+        .combobox-item:last-child {
+            border-bottom: none;
+        }
+
+        .combobox-item:hover {
+            background: var(--bg-tertiary);
+        }
+
+        .combobox-item.selected {
+            background: rgba(10,132,255,0.2);
+            color: var(--accent-blue);
+        }
+
+        .combobox-item .service-name {
+            font-weight: 500;
+        }
+
+        .combobox-item .service-meta {
+            font-size: 11px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+
+        .combobox-empty {
+            padding: 20px;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .control-group label {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .control-group select, .control-group input {
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            font-size: 14px;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .control-group select:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        .buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 11px 24px;
+            border: none;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s;
+        }
+
+        .btn-primary { background: var(--accent-blue); color: white; }
+        .btn-primary:hover { background: #0070ed; }
+
+        .btn-secondary { background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid rgba(255,255,255,0.1); }
+        .btn-secondary:hover { background: #333; }
+
+        .btn-success { background: var(--accent-green); color: white; }
+        .btn-success:hover { background: #28a845; }
+
+        .btn-danger { background: var(--accent-red); color: white; }
+        .btn-danger:hover { background: #e03e35; }
+
+        .btn-warning { background: var(--accent-orange); color: white; }
+
+        /* Log Panel */
+        .log-panel {
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .log-header {
+            padding: 14px 18px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .log-title { font-size: 15px; font-weight: 600; }
+        .log-meta { font-size: 12px; color: var(--text-secondary); }
+
+        .log-body {
+            padding: 12px;
+            max-height: 60vh;
+            overflow: auto;
+            background: #080808;
+            font-family: "SF Mono", Monaco, Consolas, monospace;
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        .log-line {
+            padding: 2px 10px;
+            color: #ccc;
+            white-space: pre-wrap;
+            word-break: break-all;
+            border-left: 2px solid transparent;
+        }
+
+        .log-line:hover { background: rgba(255,255,255,0.03); }
+        .log-line.error { border-left-color: var(--accent-red); background: rgba(255,69,58,0.08); color: #ff8a8a; }
+        .log-line.warn { border-left-color: var(--accent-orange); color: #ffcc8a; }
+        .log-line.info { border-left-color: var(--accent-blue); }
+
+        .search-box { margin-bottom: 16px; }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 14px;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 8px;
+            font-size: 14px;
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .search-box input:focus { outline: none; border-color: var(--accent-blue); }
+
+        .namespace-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .namespace-tab {
+            padding: 12px 28px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 12px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .namespace-tab.active {
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+            background: rgba(10,132,255,0.15);
+        }
+
+        .empty {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        .empty h3 { font-size: 18px; color: var(--text-primary); margin-bottom: 8px; }
+
+        .loading {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-secondary);
+        }
+
+        .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid rgba(255,255,255,0.1);
+            border-top-color: var(--accent-blue);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 12px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Deploy Page - Tabs */
+        .deploy-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .deploy-tab {
+            padding: 10px 24px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 10px;
+            background: var(--bg-secondary);
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .deploy-tab:hover {
+            border-color: var(--accent-blue);
+            color: var(--text-primary);
+        }
+
+        .deploy-tab.active {
+            border-color: var(--accent-green);
+            color: var(--text-primary);
+            background: rgba(48, 209, 88, 0.15);
+        }
+
+        .deploy-content { display: none; }
+        .deploy-content.active { display: block; }
+
+        .upload-area {
+            border: 2px dashed rgba(255,255,255,0.2);
+            border-radius: 12px;
+            padding: 40px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 16px;
+        }
+
+        .upload-area:hover {
+            border-color: var(--accent-blue);
+            background: rgba(10,132,255,0.05);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--accent-green);
+            background: rgba(48, 209, 88, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+            opacity: 0.6;
+        }
+
+        .upload-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .upload-text strong {
+            color: var(--accent-blue);
+        }
+
+        .file-input { display: none; }
+
+        .selected-file {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 16px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .selected-file-name {
+            flex: 1;
+            font-size: 13px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .selected-file-size {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            height: 8px;
+            background: var(--bg-tertiary);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--accent-green);
+            border-radius: 4px;
+            transition: width 0.3s;
+            width: 0%;
+        }
+
+        .progress-text {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .deploy-result {
+            margin-top: 20px;
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--bg-tertiary);
+            font-family: "SF Mono", Monaco, Consolas, monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            max-height: 400px;
+            overflow: auto;
+        }
+
+        .deploy-result.success { border-left: 4px solid var(--accent-green); }
+        .deploy-result.error { border-left: 4px solid var(--accent-red); }
+        .deploy-result.running { border-left: 4px solid var(--accent-blue); }
+
+        /* Restart Page */
+        .pod-list {
+            background: var(--bg-tertiary);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .pod-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .pod-item:hover {
+            background: rgba(255,255,255,0.05);
+        }
+
+        .pod-item.selected {
+            background: rgba(10,132,255,0.15);
+        }
+
+        .pod-checkbox {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent-blue);
+            cursor: pointer;
+        }
+
+        .pod-name {
+            flex: 1;
+            font-size: 13px;
+            font-family: "SF Mono", Monaco, Consolas, monospace;
+        }
+
+        .pod-status {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 10px;
+            background: var(--bg-secondary);
+        }
+
+        .pod-status.running {
+            color: var(--accent-green);
+        }
+
+        .pod-status.stopped {
+            color: var(--accent-red);
+        }
+
+        .selected-count {
+            text-align: center;
+            padding: 10px;
+            background: var(--bg-tertiary);
+            border-radius: 8px;
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .selected-count strong {
+            color: var(--accent-blue);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: var(--bg-secondary);
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            opacity: 0;
+            transition: all 0.3s;
+            z-index: 10000;
+        }
+
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+        .toast.success { border-left: 4px solid var(--accent-green); }
+        .toast.error { border-left: 4px solid var(--accent-red); }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 28px; }
+            .controls-grid { grid-template-columns: 1fr; }
+            .buttons { flex-direction: column; }
+            .btn { width: 100%; justify-content: center; }
+            .login-container { width: 90%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-page" id="loginPage">
+        <div class="login-container">
+            <h1 class="login-title">交易平台测试环境微服务自动工具2.0</h1>
+            <p class="login-subtitle">请先登录您的账户</p>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>用户名</label>
+                    <input type="text" id="username" placeholder="请输入用户名" autocomplete="username">
+                </div>
+
+                <div class="form-group">
+                    <label>密码</label>
+                    <input type="password" id="password" placeholder="请输入密码" autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="login-btn" id="loginBtn">登 录</button>
+
+                <div class="login-error" id="loginError">用户名或密码错误</div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Page -->
+    <div class="main-page hidden" id="mainPage">
+        <button class="logout-btn" onclick="logout()">退出登录</button>
+
+        <div class="header">
+            <h1>交易平台测试环境微服务自动工具2.0</h1>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="nav-tab active" data-menu="logs" onclick="switchMenu('logs')">日志查看</button>
+            <button class="nav-tab" data-menu="deploy" onclick="switchMenu('deploy')">服务部署</button>
+            <button class="nav-tab" data-menu="restart" onclick="switchMenu('restart')">微服务重启</button>
+        </div>
+
+        <div class="container">
+            <!-- 日志查看 -->
+            <div class="section active" id="logsSection">
+                <div class="namespace-tabs" id="namespaceTabs">
+                </div>
+
+                <div class="card">
+                    <!-- 合并的搜索框+选择框 -->
+                    <div class="combobox-wrapper" id="logsServiceCombobox">
+                        <input type="text" class="combobox-input" id="logsServiceInput"
+                               placeholder="输入搜索服务..." autocomplete="off">
+                        <span class="combobox-icon">▼</span>
+                        <div class="combobox-dropdown" id="logsServiceDropdown"></div>
+                    </div>
+
+                    <!-- Pod 选择 -->
+                    <div class="controls-grid">
+                        <div class="control-group">
+                            <label>Pod</label>
+                            <select id="pod" disabled>
+                                <option value="">请先选择服务</option>
+                            </select>
+                        </div>
+
+                        <div class="control-group">
+                            <label>日志行数</label>
+                            <input type="number" id="lines" value="100" min="10" max="5000" placeholder="默认 100">
+                        </div>
+
+                        <div class="control-group">
+                            <label>按时间筛选</label>
+                            <input type="text" id="timeFilter" placeholder="如: 2026-06-02 09-10">
+                        </div>
+                    </div>
+
+                    <div class="buttons">
+                        <button class="btn btn-primary" onclick="fetchLogs()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <path d="M14 2v6h6"/>
+                            </svg>
+                            查看日志
+                        </button>
+                        <button class="btn btn-secondary" onclick="refreshData()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+                                <path d="M21 3v5h-5"/>
+                            </svg>
+                            刷新
+                        </button>
+                        <button class="btn btn-secondary" onclick="downloadLogs()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                <polyline points="7 10 12 15 17 10"/>
+                                <line x1="12" y1="15" x2="12" y2="3"/>
+                            </svg>
+                            下载日志
+                        </button>
+                    </div>
+                </div>
+
+                <div class="search-box">
+                    <input type="text" id="logSearch" placeholder="在日志内容中搜索 (实时过滤)..." oninput="filterLogs()">
+                </div>
+
+                <div class="log-panel">
+                    <div class="log-header">
+                        <span class="log-title" id="logTitle">选择服务和 Pod 查看日志</span>
+                        <span class="log-meta" id="logMeta"></span>
+                    </div>
+                    <div class="log-body" id="logBody">
+                        <div class="empty">
+                            <div class="empty-icon">📋</div>
+                            <h3>准备就绪</h3>
+                            <p>选择服务和 Pod，点击查看日志</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 服务部署 -->
+            <div class="section" id="deploySection">
+                <div class="deploy-tabs">
+                    <button class="deploy-tab active" data-tab="jar" onclick="switchDeployTab('jar')">Jar 部署</button>
+                    <button class="deploy-tab" data-tab="frontend" onclick="switchDeployTab('frontend')">前端部署</button>
+                </div>
+
+                <!-- Jar 部署 -->
+                <div class="deploy-content active" id="jarDeployContent">
+                    <div class="card">
+                        <div class="card-title">Jar 包部署</div>
+
+                        <!-- 合并的搜索框+选择框 -->
+                        <div class="combobox-wrapper" id="deployServiceCombobox">
+                            <input type="text" class="combobox-input" id="deployServiceInput"
+                                   placeholder="输入搜索服务..." autocomplete="off">
+                            <span class="combobox-icon">▼</span>
+                            <div class="combobox-dropdown" id="deployServiceDropdown"></div>
+                        </div>
+
+                        <div class="upload-area" id="jarUploadArea" onclick="document.getElementById('jarFileInput').click()">
+                            <div class="upload-icon">📦</div>
+                            <div class="upload-text">
+                                点击或拖拽上传 <strong>.jar</strong> 文件
+                            </div>
+                        </div>
+                        <input type="file" id="jarFileInput" class="file-input" accept=".jar" onchange="handleJarFileSelect(this)">
+
+                        <div class="selected-file hidden" id="jarSelectedFile">
+                            <span class="selected-file-name" id="jarFileName"></span>
+                            <span class="selected-file-size" id="jarFileSize"></span>
+                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="clearJarFile()">清除</button>
+                        </div>
+
+                        <div class="progress-bar hidden" id="jarProgressBar">
+                            <div class="progress-fill" id="jarProgressFill"></div>
+                        </div>
+                        <div class="progress-text hidden" id="jarProgressText"></div>
+
+                        <div class="buttons">
+                            <button class="btn btn-success" onclick="deployJar()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
+                                </svg>
+                                上传并部署
+                            </button>
+                        </div>
+
+                        <div class="deploy-result hidden" id="jarDeployResult"></div>
+                    </div>
+                </div>
+
+                <!-- 前端部署 -->
+                <div class="deploy-content" id="frontendDeployContent">
+                    <div class="card">
+                        <div class="card-title">前端包部署</div>
+
+                        <div class="upload-area" id="frontendUploadArea" onclick="document.getElementById('frontendFileInput').click()">
+                            <div class="upload-icon">🌐</div>
+                            <div class="upload-text">
+                                点击或拖拽上传 <strong>.zip</strong> 文件
+                            </div>
+                        </div>
+                        <input type="file" id="frontendFileInput" class="file-input" accept=".zip" onchange="handleFrontendFileSelect(this)">
+
+                        <div class="selected-file hidden" id="frontendSelectedFile">
+                            <span class="selected-file-name" id="frontendFileName"></span>
+                            <span class="selected-file-size" id="frontendFileSize"></span>
+                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="clearFrontendFile()">清除</button>
+                        </div>
+
+                        <div class="progress-bar hidden" id="frontendProgressBar">
+                            <div class="progress-fill" id="frontendProgressFill"></div>
+                        </div>
+                        <div class="progress-text hidden" id="frontendProgressText"></div>
+
+                        <div class="buttons">
+                            <button class="btn btn-success" onclick="deployFrontend()">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="5 3 19 12 5 21 5 3"/>
+                                </svg>
+                                上传并部署
+                            </button>
+                        </div>
+
+                        <div class="deploy-result hidden" id="frontendDeployResult"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 微服务重启 -->
+            <div class="section" id="restartSection">
+                <div class="namespace-tabs" id="restartNamespaceTabs">
+                </div>
+
+                <div class="card">
+                    <!-- 合并的搜索框+选择框 -->
+                    <div class="combobox-wrapper" id="restartServiceCombobox">
+                        <input type="text" class="combobox-input" id="restartServiceInput"
+                               placeholder="输入搜索服务..." autocomplete="off">
+                        <span class="combobox-icon">▼</span>
+                        <div class="combobox-dropdown" id="restartServiceDropdown"></div>
+                    </div>
+
+                    <div class="selected-count" id="selectedPodCount">
+                        已选择 <strong>0</strong> 个 Pod
+                    </div>
+
+                    <div class="replica-info" id="replicaInfo" style="margin-bottom: 12px; padding: 10px; background: var(--bg-tertiary); border-radius: 8px; display: none;">
+                        <span id="replicaText" style="color: var(--text-secondary); font-size: 13px;"></span>
+                        <div style="margin-top: 8px; display: flex; gap: 8px;">
+                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="selectHalf()">选一半</button>
+                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="selectAll()">全选</button>
+                            <button class="btn btn-secondary" style="padding: 6px 12px; font-size: 12px;" onclick="clearSelection()">清空</button>
+                        </div>
+                    </div>
+
+                    <div class="pod-list" id="podList">
+                        <div class="empty">
+                            <p>请先选择服务</p>
+                        </div>
+                    </div>
+
+                    <div id="kubectlOutputPanel" style="display: none; margin-top: 12px;">
+                        <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; font-weight: 600;">
+                            kubectl get pod 输出：
+                        </div>
+                        <pre id="kubectlOutputContent" style="background: #080808; border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 12px; font-size: 12px; font-family: 'SF Mono', Monaco, Consolas, monospace; color: #ccc; overflow-x: auto; max-height: 300px; overflow-y: auto; white-space: pre; margin: 0;"></pre>
+                    </div>
+
+                    <div class="buttons">
+                        <button class="btn btn-danger" onclick="restartSelectedPods()">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+                                <path d="M21 3v5h-5"/>
+                            </svg>
+                            重启选中 Pod
+                        </button>
+                    </div>
+
+                    <div class="deploy-result hidden" id="restartResult"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script>
+        let allLogs = [];
+        let currentNs = 'sn-dljy';
+        let restartNs = 'sn-dljy';
+        let allDeployments = [];
+        let deployServices = [];
+        let selectedJarFile = null;
+        let selectedFrontendFile = null;
+        let selectedPods = new Set();
+        let allpods = [];
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const user = document.getElementById('username').value.trim();
+            const pwd = document.getElementById('password').value.trim();
+
+            if (!user || !pwd) {
+                showToast('请输入用户名和密码', 'error');
+                return;
+            }
+
+            const res = await fetch('/api/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: user, password: pwd })
+            });
+
+            const data = await res.json();
+
+            if (data.success) {
+                localStorage.setItem('k8s_logged_in', 'true');
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('mainPage').classList.remove('hidden');
+                initApp();
+            } else {
+                showToast(data.message || '用户名或密码错误', 'error');
+            }
+        });
+
+        function logout() {
+            localStorage.removeItem('k8s_logged_in');
+            document.getElementById('mainPage').classList.add('hidden');
+            document.getElementById('loginPage').classList.remove('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        async function initApp() {
+            try {
+                console.log('initApp started');
+
+                // Load services from /api/services/list (returns objects with name, deployment_name, namespace)
+                const res = await fetch('/api/services/list');
+                const data = await res.json();
+                console.log('services list:', data);
+                deployServices = data.services || [];
+            } catch (e) {
+                console.error('services list error:', e);
+                deployServices = [];
+            }
+
+            // Init namespace tabs for logs
+            initNamespaceTabs();
+            console.log('namespace tabs inited');
+
+            // Init restart namespace tabs
+            initRestartNamespaceTabs();
+
+            refreshData();
+            console.log('refreshData done');
+        }
+
+        function initNamespaceTabs() {
+            const nsTabs = document.getElementById('namespaceTabs');
+            // 不再显示 namespace tabs（固定为 sn-dljy）
+            nsTabs.innerHTML = '';
+        }
+
+        function initRestartNamespaceTabs() {
+            const nsTabs = document.getElementById('restartNamespaceTabs');
+            // 不再显示 namespace tabs
+            nsTabs.innerHTML = '';
+        }
+
+        function switchRestartNamespace(ns) {
+            restartNs = ns;
+            document.querySelectorAll('#restartNamespaceTabs .namespace-tab').forEach(t => {
+                t.classList.toggle('active', t.dataset.ns === ns);
+            });
+            loadRestartServices();
+            document.getElementById('podList').innerHTML = '<div class="empty"><p>请先选择服务</p></div>';
+            document.getElementById('restartResult').classList.add('hidden');
+            selectedPods.clear();
+            updateSelectedPodCount();
+        }
+
+        function switchMenu(menu) {
+            document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`[data-menu="${menu}"]`).classList.add('active');
+
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(menu + 'Section').classList.add('active');
+
+            if (menu === 'deploy') {
+                loadDeployServices();
+            } else if (menu === 'restart') {
+                loadRestartServices();
+            }
+        }
+
+        function switchDeployTab(tab) {
+            document.querySelectorAll('.deploy-tab').forEach(t => t.classList.remove('active'));
+            document.querySelector(`[data-tab="${tab}"]`).classList.add('active');
+
+            document.querySelectorAll('.deploy-content').forEach(c => c.classList.remove('active'));
+            document.getElementById(tab + 'DeployContent').classList.add('active');
+        }
+
+        async function api(url, options = {}) {
+            try {
+                const res = await fetch(url, options);
+                const text = await res.text();
+                try { return JSON.parse(text); }
+                catch { return { error: 'Invalid response' }; }
+            } catch (e) { return { error: e.message }; }
+        }
+
+        async function refreshData() {
+            const sel = document.getElementById('deployment');
+            sel.innerHTML = '<option value="">加载中...</option>';
+
+            const data = await api(`/api/deployments?namespace=${currentNs}`);
+            if (data.error) {
+                sel.innerHTML = '<option value="">加载失败</option>';
+                return;
+            }
+
+            const deps = data.deployments || [];
+            allDeployments = deps;
+            let opts = '<option value="">选择服务</option>';
+            deps.sort((a, b) => a.name.localeCompare(b.name));
+            for (const d of deps) {
+                const r = d.available !== undefined ? ` (${d.available}/${d.replicas})` : '';
+                opts += `<option value="${d.name}">${d.name}${r}</option>`;
+            }
+            sel.innerHTML = opts;
+
+            document.getElementById('pod').innerHTML = '<option value="">请先选择服务</option>';
+            document.getElementById('pod').disabled = true;
+        }
+
+        async function loadDeployServices() {
+            const deployService = document.getElementById('deployService');
+            if (deployService.options.length <= 1) {
+                deployService.innerHTML = '<option value="">请选择服务</option>' +
+                    deployServices.map(s => `<option value="${s}">${s}</option>`).join('');
+            }
+        }
+
+        async function loadRestartServices() {
+            const data = await api(`/api/deployments?namespace=${restartNs}`);
+            if (data.error) return;
+
+            const deps = data.deployments || [];
+            initRestartServiceCombobox(deps);
+        }
+
+        function initRestartServiceCombobox(deployments) {
+            const wrapper = document.getElementById('restartServiceCombobox');
+            const input = document.getElementById('restartServiceInput');
+            const dropdown = document.getElementById('restartServiceDropdown');
+
+            input.addEventListener('input', () => {
+                const search = input.value.trim();
+                renderRestartDropdown(search, deployments);
+            });
+
+            input.addEventListener('focus', () => {
+                renderRestartDropdown(input.value.trim(), deployments);
+            });
+
+            input.addEventListener('click', () => {
+                dropdown.classList.add('show');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!wrapper.contains(e.target)) {
+                    dropdown.classList.remove('show');
+                }
+            });
+        }
+
+        function renderRestartDropdown(search, deployments) {
+            const dropdown = document.getElementById('restartServiceDropdown');
+            const input = document.getElementById('restartServiceInput');
+
+            const filtered = deployments.filter(d => fuzzyMatch(d.name, search));
+            filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+            if (filtered.length === 0) {
+                dropdown.innerHTML = '<div class="combobox-empty">未找到匹配的服务</div>';
+                dropdown.classList.add('show');
+                return;
+            }
+
+            dropdown.innerHTML = filtered.map(d => {
+                return `<div class="combobox-item" data-service="${d.name}">
+                    <div class="service-name">${d.name}</div>
+                </div>`;
+            }).join('');
+
+            dropdown.querySelectorAll('.combobox-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const serviceName = item.dataset.service;
+                    input.value = serviceName;
+                    dropdown.classList.remove('show');
+                    loadRestartServicePods(serviceName);
+                });
+            });
+
+            dropdown.classList.add('show');
+        }
+
+        async function loadRestartServicePods(serviceName) {
+            const podList = document.getElementById('podList');
+            podList.innerHTML = '<div class="loading"><div class="spinner"></div>加载 Pod...</div>';
+
+            // 获取 deployment 信息（副本数）
+            let replicaCount = 0;
+            let availableCount = 0;
+            try {
+                const depData = await api(`/api/deployments?namespace=${restartNs}`);
+                const deps = depData.deployments || [];
+                const dep = deps.find(d => d.name === serviceName);
+                if (dep) {
+                    replicaCount = dep.replicas || 0;
+                    availableCount = dep.available || 0;
+                }
+            } catch (e) {
+                console.error('deployment info error:', e);
+            }
+
+            // 使用 kubectl get pod 命令获取 Pod 列表（带完整状态）
+            const kubectlData = await api(`/api/pods/kubectl?namespace=${restartNs}&deployment=${encodeURIComponent(serviceName)}`);
+            let pods = kubectlData.pods || [];
+
+            // 如果没找到，尝试从所有 pod 中模糊匹配
+            if (pods.length === 0) {
+                const allKubectlData = await api(`/api/pods/kubectl?namespace=${restartNs}`);
+                pods = (allKubectlData.pods || []).filter(p => p.name.includes(serviceName));
+            }
+
+            // 构建 kubectl get pod 原始输出展示
+            const kubectlOutput = pods.map(p => p.raw).join('\n');
+
+            // 兼容旧接口（保留 status 字段用于显示）
+            const podData = await api(`/api/pods?namespace=${restartNs}&deployment=${encodeURIComponent(serviceName)}`);
+            let statusPods = podData.pods || [];
+            if (statusPods.length === 0) {
+                const allPodsData = await api(`/api/pods?namespace=${restartNs}`);
+                statusPods = (allPodsData.pods || []).filter(p => p.name.includes(serviceName));
+            }
+
+            if (pods.length === 0) {
+                podList.innerHTML = '<div class="empty"><p>该服务下未找到 Pod</p></div>';
+                // 即使没有 Pod，也要显示副本信息
+                const replicaInfo = document.getElementById('replicaInfo');
+                if (replicaInfo) {
+                    replicaInfo.style.display = 'block';
+                    document.getElementById('replicaText').innerHTML =
+                        `Deployment 期望副本: <strong>${replicaCount}</strong> &nbsp;|&nbsp; 可用副本: <strong>${availableCount}</strong> &nbsp;|&nbsp; 当前 Pod: <strong>0</strong>`;
+                }
+                allpods = [];
+                return;
+            }
+
+            // 合并 kubectl 详细信息到 pods
+            const mergedPods = pods.map(p => {
+                const statusPod = statusPods.find(sp => sp.name === p.name);
+                return {
+                    ...p,
+                    status: p.status || statusPod?.status || 'Unknown'
+                };
+            });
+
+            allpods = mergedPods;
+            selectedPods.clear();
+            renderPodList(mergedPods);
+
+            // 显示 kubectl get pod 完整输出
+            renderKubectlOutput(kubectlOutput);
+
+            // 显示副本信息（修正逻辑：只有实际有 Pod 才显示 running 数量）
+            const replicaInfo = document.getElementById('replicaInfo');
+            if (replicaInfo) {
+                replicaInfo.style.display = 'block';
+                const runningCount = mergedPods.filter(p => p.status === 'Running').length;
+                if (mergedPods.length === 0 && replicaCount > 0) {
+                    // deployment 配置了副本但没有运行的 Pod
+                    document.getElementById('replicaText').innerHTML =
+                        `Deployment 期望副本: <strong>${replicaCount}</strong> &nbsp;|&nbsp; 可用副本: <strong>${availableCount}</strong> &nbsp;|&nbsp; <span style="color: var(--accent-orange);">无运行 Pod</span>`;
+                } else {
+                    document.getElementById('replicaText').innerHTML =
+                        `Deployment 期望副本: <strong>${replicaCount}</strong> &nbsp;|&nbsp; 可用副本: <strong>${availableCount}</strong> &nbsp;|&nbsp; 当前 Pod: <strong>${mergedPods.length}</strong> (Running: ${runningCount})`;
+                }
+            }
+
+            updateSelectedPodCount();
+        }
+
+        function renderKubectlOutput(rawOutput) {
+            const kubectlPanel = document.getElementById('kubectlOutputPanel');
+            const kubectlContent = document.getElementById('kubectlOutputContent');
+            if (!kubectlPanel || !kubectlContent) return;
+
+            if (!rawOutput || !rawOutput.trim()) {
+                kubectlPanel.style.display = 'none';
+                return;
+            }
+
+            // 添加表头
+            const header = 'NAME                                READY   STATUS    RESTARTS   AGE     IP             NODE';
+            const content = header + '\n' + rawOutput;
+            kubectlContent.textContent = content;
+            kubectlPanel.style.display = 'block';
+        }
+
+        function renderPodList(pods) {
+            const podList = document.getElementById('podList');
+            podList.innerHTML = pods.map(pod => `
+                <div class="pod-item" data-pod="${pod.name}" onclick="togglePodSelection('${pod.name}', event)">
+                    <input type="checkbox" class="pod-checkbox" id="pod-${pod.name}" onclick="event.stopPropagation(); togglePodSelection('${pod.name}', event)">
+                    <span class="pod-name">${pod.name}</span>
+                    <span class="pod-status ${pod.status === 'Running' ? 'running' : 'stopped'}">${pod.status || 'Unknown'}</span>
+                </div>
+            `).join('');
+        }
+
+        function fuzzyMatch(text, pattern) {
+            if (!pattern) return true;
+            const p = pattern.toLowerCase();
+            const t = text.toLowerCase();
+            let pi = 0;
+            for (let i = 0; i < t.length && pi < p.length; i++) {
+                if (t[i] === p[pi]) pi++;
+            }
+            return pi === p.length;
+        }
+
+        // ==================== ComboBox 实现 ====================
+
+        function initLogsServiceCombobox() {
+            const wrapper = document.getElementById('logsServiceCombobox');
+            if (!wrapper) return;
+
+            const input = document.getElementById('logsServiceInput');
+            const dropdown = document.getElementById('logsServiceDropdown');
+
+            input.addEventListener('input', () => {
+                const search = input.value.trim();
+                renderLogsDropdown(search);
+            });
+
+            input.addEventListener('focus', () => {
+                renderLogsDropdown(input.value.trim());
+            });
+
+            input.addEventListener('click', () => {
+                dropdown.classList.add('show');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!wrapper.contains(e.target)) {
+                    dropdown.classList.remove('show');
+                }
+            });
+        }
+
+        function renderLogsDropdown(search) {
+            const dropdown = document.getElementById('logsServiceDropdown');
+            const input = document.getElementById('logsServiceInput');
+
+            if (!allDeployments || allDeployments.length === 0) {
+                dropdown.innerHTML = '<div class="combobox-empty">无法连接到 K8s 集群<br>请检查 kubectl 配置</div>';
+                dropdown.classList.add('show');
+                return;
+            }
+
+            const filtered = allDeployments.filter(d => fuzzyMatch(d.name, search));
+            filtered.sort((a, b) => a.name.localeCompare(b.name));
+
+            if (filtered.length === 0) {
+                dropdown.innerHTML = '<div class="combobox-empty">未找到匹配的服务</div>';
+                dropdown.classList.add('show');
+                return;
+            }
+
+            dropdown.innerHTML = filtered.map(d => {
+                const r = d.available !== undefined ? ` (${d.available}/${d.replicas})` : '';
+                return `<div class="combobox-item" data-service="${d.name}">
+                    <div class="service-name">${d.name}${r}</div>
+                </div>`;
+            }).join('');
+
+            dropdown.querySelectorAll('.combobox-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const serviceName = item.dataset.service;
+                    input.value = serviceName;
+                    dropdown.classList.remove('show');
+                    loadPodsForService(serviceName);
+                });
+            });
+
+            dropdown.classList.add('show');
+        }
+
+        function initDeployServiceCombobox() {
+            const wrapper = document.getElementById('deployServiceCombobox');
+            if (!wrapper) return;
+
+            const input = document.getElementById('deployServiceInput');
+            const dropdown = document.getElementById('deployServiceDropdown');
+
+            input.addEventListener('input', () => {
+                const search = input.value.trim();
+                renderDeployDropdown(search);
+            });
+
+            input.addEventListener('focus', () => {
+                renderDeployDropdown(input.value.trim());
+            });
+
+            input.addEventListener('click', () => {
+                dropdown.classList.add('show');
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!wrapper.contains(e.target)) {
+                    dropdown.classList.remove('show');
+                }
+            });
+        }
+
+        function renderDeployDropdown(search) {
+            const dropdown = document.getElementById('deployServiceDropdown');
+            const input = document.getElementById('deployServiceInput');
+
+            // deployServices 现在是对象数组 [{name, deployment_name, namespace}, ...]
+            const filtered = deployServices.filter(s => fuzzyMatch(s.name, search));
+
+            if (filtered.length === 0) {
+                dropdown.innerHTML = '<div class="combobox-empty">未找到匹配的服务</div>';
+                dropdown.classList.add('show');
+                return;
+            }
+
+            dropdown.innerHTML = filtered.map(s => {
+                return `<div class="combobox-item" data-service="${s.name}" data-deployment="${s.deployment_name}" data-namespace="${s.namespace}">
+                    <div class="service-name">${s.name}</div>
+                    <div class="service-meta">${s.deployment_name} · ${s.namespace}</div>
+                </div>`;
+            }).join('');
+
+            dropdown.querySelectorAll('.combobox-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const serviceName = item.dataset.service;
+                    input.value = serviceName;
+                    dropdown.classList.remove('show');
+                });
+            });
+
+            dropdown.classList.add('show');
+        }
+
+        async function loadPodsForService(serviceName) {
+            const podSel = document.getElementById('pod');
+            podSel.innerHTML = '<option value="">加载中...</option>';
+            podSel.disabled = true;
+
+            const data = await api(`/api/pods?namespace=${currentNs}&deployment=${encodeURIComponent(serviceName)}`);
+            const pods = data.pods || [];
+
+            if (pods.length === 0) {
+                podSel.innerHTML = '<option value="">未找到 Pod</option>';
+                return;
+            }
+
+            let opts = '<option value="">选择 Pod</option>';
+            pods.forEach(p => {
+                opts += `<option value="${p.name}">${p.name}</option>`;
+            });
+            podSel.innerHTML = opts;
+            podSel.disabled = false;
+        }
+
+        async function refreshData() {
+            let deps = [];
+            try {
+                const data = await api(`/api/deployments?namespace=${currentNs}`);
+                deps = data?.deployments || [];
+            } catch (e) {
+                console.error('refreshData error:', e);
+            }
+
+            allDeployments = deps;
+
+            // 初始化 combobox
+            if (document.getElementById('logsServiceCombobox')) {
+                initLogsServiceCombobox();
+            }
+            if (document.getElementById('deployServiceCombobox')) {
+                initDeployServiceCombobox();
+            }
+
+            if (document.getElementById('pod')) {
+                document.getElementById('pod').innerHTML = '<option value="">请先选择服务</option>';
+                document.getElementById('pod').disabled = true;
+            }
+        }
+
+        async function loadDeployServices() {
+            initDeployServiceCombobox();
+        }
+
+        async function fetchLogs() {
+            const pod = document.getElementById('pod').value;
+            const lines = document.getElementById('lines').value || 100;
+            const timeFilter = document.getElementById('timeFilter').value.trim();
+
+            if (!pod) {
+                showToast('请选择 Pod', 'error');
+                return;
+            }
+
+            const logBody = document.getElementById('logBody');
+            const logTitle = document.getElementById('logTitle');
+            const logMeta = document.getElementById('logMeta');
+
+            logTitle.textContent = '加载中...';
+            logBody.innerHTML = '<div class="loading"><div class="spinner"></div>加载日志...</div>';
+
+            let url = `/api/logs?pod=${encodeURIComponent(pod)}&namespace=${currentNs}&lines=${lines}`;
+            if (timeFilter) {
+                url += `&timeFilter=${encodeURIComponent(timeFilter)}`;
+            }
+
+            const data = await api(url);
+
+            if (data.error) {
+                logBody.innerHTML = `<div class="empty"><div class="empty-icon">⚠️</div><h3>加载失败</h3><p>${data.error}</p></div>`;
+                logTitle.textContent = '错误';
+                return;
+            }
+
+            if (!data.logs || data.logs.length === 0) {
+                logBody.innerHTML = `<div class="empty"><div class="empty-icon">🔍</div><h3>未找到日志</h3><p>${data.message || '该 Pod 没有日志'}</p></div>`;
+                logTitle.textContent = pod;
+                logMeta.textContent = '';
+                return;
+            }
+
+            allLogs = data.logs;
+
+            logTitle.textContent = pod;
+            logMeta.textContent = `${data.lines} 行 · ${data.source || ''}`;
+
+            renderLogs(allLogs);
+            showToast(`加载成功: ${data.lines} 行`);
+        }
+
+        function renderLogs(logs) {
+            const logBody = document.getElementById('logBody');
+            const search = document.getElementById('logSearch').value.toLowerCase();
+
+            if (!logs || logs.length === 0) {
+                logBody.innerHTML = '<div class="empty"><h3>没有日志</h3></div>';
+                return;
+            }
+
+            let html = '';
+            let count = 0;
+
+            for (const line of logs) {
+                if (search && !line.toLowerCase().includes(search)) continue;
+
+                let cls = 'log-line';
+                const upper = line.toUpperCase();
+                if (upper.includes('ERROR') || upper.includes('EXCEPTION')) cls += ' error';
+                else if (upper.includes('WARN')) cls += ' warn';
+                else if (upper.includes('INFO')) cls += ' info';
+
+                html += `<div class="${cls}">${escapeHtml(line)}</div>`;
+                count++;
+
+                if (count >= 1500) break;
+            }
+
+            logBody.innerHTML = html || '<div class="empty"><h3>没有匹配的日志</h3></div>';
+            logBody.scrollTop = 0;
+        }
+
+        function filterLogs() { renderLogs(allLogs); }
+
+        function downloadLogs() {
+            if (!allLogs || allLogs.length === 0) {
+                showToast('没有可下载的日志', 'error');
+                return;
+            }
+
+            const pod = document.getElementById('pod').value;
+            const blob = new Blob([allLogs.join('\n')], { type: 'text/plain' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `logs_${currentNs}_${pod}_${Date.now()}.txt`;
+            a.click();
+            showToast('下载成功');
+        }
+
+        // File upload handling
+        function setupDragDrop(uploadArea, fileInput, onFileSelect) {
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('dragover');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('dragover');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('dragover');
+                const file = e.dataTransfer.files[0];
+                if (file) onFileSelect(file);
+            });
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function handleJarFileSelect(input) {
+            const file = input.files[0];
+            if (file) {
+                selectedJarFile = file;
+                document.getElementById('jarFileName').textContent = file.name;
+                document.getElementById('jarFileSize').textContent = formatFileSize(file.size);
+                document.getElementById('jarSelectedFile').classList.remove('hidden');
+            }
+        }
+
+        function clearJarFile() {
+            selectedJarFile = null;
+            document.getElementById('jarFileInput').value = '';
+            document.getElementById('jarSelectedFile').classList.add('hidden');
+        }
+
+        function handleFrontendFileSelect(input) {
+            const file = input.files[0];
+            if (file) {
+                selectedFrontendFile = file;
+                document.getElementById('frontendFileName').textContent = file.name;
+                document.getElementById('frontendFileSize').textContent = formatFileSize(file.size);
+                document.getElementById('frontendSelectedFile').classList.remove('hidden');
+            }
+        }
+
+        function clearFrontendFile() {
+            selectedFrontendFile = null;
+            document.getElementById('frontendFileInput').value = '';
+            document.getElementById('frontendSelectedFile').classList.add('hidden');
+        }
+
+        // Setup drag and drop
+        setupDragDrop(
+            document.getElementById('jarUploadArea'),
+            document.getElementById('jarFileInput'),
+            (file) => {
+                if (file.name.endsWith('.jar')) {
+                    selectedJarFile = file;
+                    document.getElementById('jarFileName').textContent = file.name;
+                    document.getElementById('jarFileSize').textContent = formatFileSize(file.size);
+                    document.getElementById('jarSelectedFile').classList.remove('hidden');
+                } else {
+                    showToast('请选择 .jar 文件', 'error');
+                }
+            }
+        );
+
+        setupDragDrop(
+            document.getElementById('frontendUploadArea'),
+            document.getElementById('frontendFileInput'),
+            (file) => {
+                if (file.name.endsWith('.zip')) {
+                    selectedFrontendFile = file;
+                    document.getElementById('frontendFileName').textContent = file.name;
+                    document.getElementById('frontendFileSize').textContent = formatFileSize(file.size);
+                    document.getElementById('frontendSelectedFile').classList.remove('hidden');
+                } else {
+                    showToast('请选择 .zip 文件', 'error');
+                }
+            }
+        );
+
+        // 格式化秒数为 "X分X秒" / "X秒"
+        function formatDuration(seconds) {
+            seconds = Math.max(0, Math.round(seconds));
+            if (seconds < 60) return seconds + ' 秒';
+            const m = Math.floor(seconds / 60);
+            const s = seconds % 60;
+            return s === 0 ? `${m} 分` : `${m} 分 ${s} 秒`;
+        }
+
+        // 轮询部署状态 - 显示实时日志、进度条和剩余时间
+        async function pollDeployStatus(taskId, resultDiv, progressText, progressBar) {
+            // 清空 resultDiv，只展示当前这次部署的日志
+            resultDiv.innerHTML = '';
+            resultDiv.classList.remove('hidden', 'success', 'error', 'running');
+
+            // 进度条（部署阶段）
+            const progressContainer = document.createElement('div');
+            progressContainer.style.cssText = 'margin-top: 12px;';
+            progressContainer.innerHTML = `
+                <div class="progress-bar" style="height: 10px; background: var(--bg-tertiary); border-radius: 5px; overflow: hidden; margin-bottom: 8px;">
+                    <div class="progress-fill" style="height: 100%; background: var(--accent-green); border-radius: 5px; width: 0%; transition: width 0.5s ease;"></div>
+                </div>
+                <div class="progress-text" style="text-align: center; font-size: 13px; color: var(--accent-blue); margin-bottom: 12px; font-weight: 500;">部署中...</div>
+            `;
+            resultDiv.appendChild(progressContainer);
+
+            // 日志输出区域
+            const outputDiv = document.createElement('div');
+            outputDiv.style.cssText = 'margin-top: 12px; padding: 12px; background: #0a0a0a; border-radius: 8px; font-family: monospace; font-size: 12px; max-height: 400px; overflow-y: auto; white-space: pre-wrap; line-height: 1.6; color: #ccc;';
+            outputDiv.textContent = '等待日志输出...';
+            resultDiv.appendChild(outputDiv);
+
+            // 状态标记
+            const statusDiv = document.createElement('div');
+            statusDiv.style.cssText = 'margin-top: 12px; text-align: center; font-size: 14px;';
+            resultDiv.appendChild(statusDiv);
+
+            let lastOutput = '';
+            const pollStart = Date.now();
+            let estimatedTotal = 90; // 默认 90 秒
+
+            const check = async () => {
+                try {
+                    // 获取部署状态
+                    const res = await fetch(`/api/deploy/status/${taskId}`);
+                    const data = await res.json();
+
+                    // 获取部署日志
+                    const logRes = await fetch(`/api/deploy/logs/${taskId}`);
+                    const logData = await logRes.json();
+
+                    if (logData.output && logData.output !== lastOutput) {
+                        outputDiv.textContent = logData.output;
+                        outputDiv.scrollTop = outputDiv.scrollHeight;
+                        lastOutput = logData.output;
+                    }
+
+                    const elapsedSec = (Date.now() - pollStart) / 1000;
+
+                    if (data.status === 'running') {
+                        // 优先使用后端返回的预估总时长
+                        if (data.estimated_total) {
+                            estimatedTotal = data.estimated_total;
+                        }
+                        // 限制最大显示为 95%，避免长时间接近完成但未完成
+                        const percent = Math.min(95, (elapsedSec / estimatedTotal) * 100);
+                        const remain = Math.max(0, estimatedTotal - elapsedSec);
+                        progressContainer.querySelector('.progress-fill').style.width = percent.toFixed(1) + '%';
+                        progressContainer.querySelector('.progress-text').textContent =
+                            `部署中 · 已用 ${formatDuration(elapsedSec)} · 约还需 ${formatDuration(remain)}`;
+                        setTimeout(check, 1000);
+                    } else if (data.status === 'success') {
+                        progressContainer.querySelector('.progress-fill').style.width = '100%';
+                        const duration = data.duration || elapsedSec;
+                        progressContainer.querySelector('.progress-text').textContent =
+                            `部署完成 · 总耗时 ${formatDuration(duration)}`;
+                        statusDiv.innerHTML = '<span style="color: var(--accent-green); font-weight: 600;">✓ 部署成功</span>';
+                        showToast('部署成功');
+                    } else {
+                        statusDiv.innerHTML = `<span style="color: var(--accent-red);">✗ 部署失败: ${data.error || '未知错误'}</span>`;
+                        showToast('部署失败', 'error');
+                    }
+                } catch (e) {
+                    statusDiv.innerHTML = `<span style="color: var(--accent-red);">✗ ${e.message}</span>`;
+                    showToast(e.message, 'error');
+                }
+            };
+
+            setTimeout(check, 500);
+        }
+
+        async function deployJar() {
+            const serviceInput = document.getElementById('deployServiceInput');
+            const service = serviceInput.value.trim();
+
+            if (!service) {
+                showToast('请选择服务', 'error');
+                return;
+            }
+
+            if (!selectedJarFile) {
+                showToast('请选择 Jar 文件', 'error');
+                return;
+            }
+
+            const progressBar = document.getElementById('jarProgressBar');
+            const progressFill = document.getElementById('jarProgressFill');
+            const progressText = document.getElementById('jarProgressText');
+            const resultDiv = document.getElementById('jarDeployResult');
+
+            progressBar.classList.remove('hidden');
+            progressText.classList.remove('hidden');
+            resultDiv.classList.add('hidden');
+
+            progressFill.style.width = '0%';
+            progressText.textContent = '准备上传...';
+
+            const formData = new FormData();
+            formData.append('file', selectedJarFile);
+            formData.append('service', service);
+
+            try {
+                const xhr = new XMLHttpRequest();
+
+                xhr.upload.addEventListener('progress', (e) => {
+                    if (e.lengthComputable) {
+                        const percent = Math.round((e.loaded / e.total) * 100);
+                        progressFill.style.width = percent + '%';
+                        progressText.textContent = `上传中: ${percent}%`;
+                    }
+                });
+
+                xhr.addEventListener('load', () => {
+                    progressFill.style.width = '100%';
+                    progressText.textContent = '部署中...';
+
+                    try {
+                        const data = JSON.parse(xhr.responseText);
+                        if (data.success) {
+                            // 开始轮询部署状态
+                            pollDeployStatus(data.task_id, resultDiv, progressText, progressBar);
+                        } else {
+                            throw new Error(data.error || '上传失败');
+                        }
+                    } catch (e) {
+                        progressBar.classList.add('hidden');
+                        progressText.classList.add('hidden');
+                        resultDiv.classList.remove('hidden', 'success');
+                        resultDiv.classList.add('error');
+                        resultDiv.innerHTML = `<div style="color: var(--accent-red);">✗ ${e.message}</div>`;
+                        showToast(e.message, 'error');
+                    }
+                });
+
+                xhr.addEventListener('error', () => {
+                    progressBar.classList.add('hidden');
+                    progressText.classList.add('hidden');
+                    showToast('上传失败', 'error');
+                });
+
+                xhr.open('POST', '/api/deploy/upload');
+                xhr.send(formData);
+
+            } catch (e) {
+                progressBar.classList.add('hidden');
+                progressText.classList.add('hidden');
+                showToast(e.message, 'error');
+            }
+        }
+
+        async function deployFrontend() {
+            if (!selectedFrontendFile) {
+                showToast('请选择前端包文件', 'error');
+                return;
+            }
+
+            const progressBar = document.getElementById('frontendProgressBar');
+            const progressFill = document.getElementById('frontendProgressFill');
+            const progressText = document.getElementById('frontendProgressText');
+            const resultDiv = document.getElementById('frontendDeployResult');
+
+            progressBar.classList.remove('hidden');
+            progressText.classList.remove('hidden');
+            resultDiv.classList.add('hidden');
+
+            progressFill.style.width = '0%';
+            progressText.textContent = '准备上传...';
+
+            const formData = new FormData();
+            formData.append('file', selectedFrontendFile);
+
+            try {
+                const xhr = new XMLHttpRequest();
+
+                xhr.upload.addEventListener('progress', (e) => {
+                    if (e.lengthComputable) {
+                        const percent = Math.round((e.loaded / e.total) * 100);
+                        progressFill.style.width = percent + '%';
+                        progressText.textContent = `上传中: ${percent}%`;
+                    }
+                });
+
+                xhr.addEventListener('load', () => {
+                    progressFill.style.width = '100%';
+                    progressText.textContent = '上传完成，处理中...';
+
+                    try {
+                        const data = JSON.parse(xhr.responseText);
+                        if (data.success) {
+                            // 轮询前端部署状态，真正完成时再显示"部署完成，赶紧测试"
+                            pollFrontendDeployStatus(data.task_id, resultDiv, progressText, progressBar);
+                        } else {
+                            throw new Error(data.error || '部署失败');
+                        }
+                    } catch (e) {
+                        progressBar.classList.add('hidden');
+                        progressText.classList.add('hidden');
+                        resultDiv.classList.remove('hidden', 'success');
+                        resultDiv.classList.add('error');
+                        resultDiv.innerHTML = `<div style="color: var(--accent-red);">✗ ${e.message}</div>`;
+                        showToast(e.message, 'error');
+                    }
+                });
+
+                xhr.addEventListener('error', () => {
+                    progressBar.classList.add('hidden');
+                    progressText.classList.add('hidden');
+                    showToast('上传失败', 'error');
+                });
+
+                xhr.open('POST', '/api/frontend/upload');
+                xhr.send(formData);
+
+            } catch (e) {
+                progressBar.classList.add('hidden');
+                progressText.classList.add('hidden');
+                showToast(e.message, 'error');
+            }
+        }
+
+        // 轮询前端部署状态
+        async function pollFrontendDeployStatus(taskId, resultDiv, progressText, progressBar) {
+            const pollStart = Date.now();
+            let lastOutput = '';
+
+            // 顶部区域用于展示输出日志
+            const outputDiv = document.createElement('div');
+            outputDiv.style.cssText = 'margin-top: 12px; padding: 12px; background: #0a0a0a; border-radius: 8px; font-family: monospace; font-size: 12px; max-height: 400px; overflow-y: auto; white-space: pre-wrap; line-height: 1.6; color: #ccc;';
+            outputDiv.textContent = '等待日志输出...';
+
+            const statusDiv = document.createElement('div');
+            statusDiv.style.cssText = 'margin-top: 12px; text-align: center; font-size: 14px;';
+
+            resultDiv.innerHTML = '';
+            resultDiv.classList.remove('hidden', 'success', 'error', 'running');
+            resultDiv.classList.add('running');
+            resultDiv.appendChild(outputDiv);
+            resultDiv.appendChild(statusDiv);
+
+            const check = async () => {
+                try {
+                    const res = await fetch(`/api/frontend/deploy/status/${taskId}`);
+                    const data = await res.json();
+
+                    if (data.output && data.output !== lastOutput) {
+                        outputDiv.textContent = data.output;
+                        outputDiv.scrollTop = outputDiv.scrollHeight;
+                        lastOutput = data.output;
+                    }
+
+                    const elapsedSec = (Date.now() - pollStart) / 1000;
+
+                    if (data.status === 'running') {
+                        progressText.textContent = `部署中 · 已用 ${formatDuration(elapsedSec)}`;
+                        statusDiv.innerHTML = `<span style="color: var(--accent-blue);">⏳ 部署进行中...</span>`;
+                        setTimeout(check, 1000);
+                    } else if (data.status === 'success') {
+                        // 部署完成 - 显示"部署完成，赶紧测试"
+                        progressText.textContent = '部署完成，赶紧测试';
+                        resultDiv.classList.remove('running', 'error');
+                        resultDiv.classList.add('success');
+                        resultDiv.innerHTML = `<div style="color: var(--accent-green); font-size: 18px; font-weight: 600; text-align: center; padding: 20px 0;">✓ 部署完成，赶紧测试</div>`;
+                        showToast('前端部署完成');
+                    } else {
+                        resultDiv.classList.remove('running', 'success');
+                        resultDiv.classList.add('error');
+                        resultDiv.innerHTML = `<div style="color: var(--accent-red);">✗ 部署失败: ${data.error || '未知错误'}</div>`;
+                        progressText.textContent = '部署失败';
+                        showToast('部署失败', 'error');
+                    }
+                } catch (e) {
+                    statusDiv.innerHTML = `<span style="color: var(--accent-red);">✗ ${e.message}</span>`;
+                    showToast(e.message, 'error');
+                }
+            };
+
+            setTimeout(check, 500);
+        }
+
+        // Restart functions
+        async function loadServicePods() {
+            // 从combobox获取当前选中的服务
+            const input = document.getElementById('restartServiceInput');
+            const service = input.value.trim();
+            const podList = document.getElementById('podList');
+
+            if (!service) {
+                podList.innerHTML = '<div class="empty"><p>请先选择服务</p></div>';
+                selectedPods.clear();
+                updateSelectedPodCount();
+                return;
+            }
+
+            podList.innerHTML = '<div class="loading"><div class="spinner"></div>加载 Pod...</div>';
+
+            const data = await api(`/api/pods?namespace=${restartNs}&deployment=${encodeURIComponent(service)}`);
+            const pods = data.pods || [];
+            allpods = pods;
+
+            if (pods.length === 0) {
+                podList.innerHTML = '<div class="empty"><p>未找到 Pod</p></div>';
+                return;
+            }
+
+            selectedPods.clear();
+
+            podList.innerHTML = pods.map(pod => `
+                <div class="pod-item" data-pod="${pod.name}" onclick="togglePodSelection('${pod.name}', event)">
+                    <input type="checkbox" class="pod-checkbox" id="pod-${pod.name}" onclick="event.stopPropagation(); togglePodSelection('${pod.name}', event)">
+                    <span class="pod-name">${pod.name}</span>
+                    <span class="pod-status ${pod.status === 'Running' ? 'running' : 'stopped'}">${pod.status || 'Unknown'}</span>
+                </div>
+            `).join('');
+
+            updateSelectedPodCount();
+        }
+
+        function togglePodSelection(podName, event) {
+            if (event) event.stopPropagation();
+
+            const checkbox = document.getElementById(`pod-${podName}`);
+            const podItem = document.querySelector(`[data-pod="${podName}"]`);
+
+            if (selectedPods.has(podName)) {
+                selectedPods.delete(podName);
+                checkbox.checked = false;
+                podItem.classList.remove('selected');
+            } else {
+                selectedPods.add(podName);
+                checkbox.checked = true;
+                podItem.classList.add('selected');
+            }
+
+            updateSelectedPodCount();
+        }
+
+        function updateSelectedPodCount() {
+            document.getElementById('selectedPodCount').innerHTML =
+                `已选择 <strong>${selectedPods.size}</strong> 个 Pod`;
+
+            // Only update replicaText if it hasn't been set with deployment info
+            const replicaText = document.getElementById('replicaText');
+            if (allpods.length > 0 && !replicaText.innerHTML.includes('Deployment')) {
+                replicaText.textContent = `共 ${allpods.length} 个 Pod，已选 ${selectedPods.size} 个`;
+            }
+        }
+
+        function selectHalf() {
+            const half = Math.floor(allpods.length / 2);
+            selectedPods.clear();
+            for (let i = 0; i < half; i++) {
+                selectedPods.add(allpods[i].name);
+            }
+            updatePodCheckboxes();
+            updateSelectedPodCount();
+        }
+
+        function selectAll() {
+            selectedPods.clear();
+            allpods.forEach(p => selectedPods.add(p.name));
+            updatePodCheckboxes();
+            updateSelectedPodCount();
+        }
+
+        function clearSelection() {
+            selectedPods.clear();
+            updatePodCheckboxes();
+            updateSelectedPodCount();
+        }
+
+        function updatePodCheckboxes() {
+            document.querySelectorAll('.pod-checkbox').forEach(cb => {
+                const podName = cb.id.replace('pod-', '');
+                cb.checked = selectedPods.has(podName);
+            });
+            document.querySelectorAll('.pod-item').forEach(item => {
+                const podName = item.dataset.pod;
+                item.classList.toggle('selected', selectedPods.has(podName));
+            });
+        }
+
+        async function restartSelectedPods() {
+            if (selectedPods.size === 0) {
+                showToast('请先选择要重启的 Pod', 'error');
+                return;
+            }
+
+            const resultDiv = document.getElementById('restartResult');
+            resultDiv.classList.remove('hidden', 'success', 'error');
+            resultDiv.classList.add('running');
+            resultDiv.innerHTML = `<div style="color: var(--accent-blue);">正在重启 ${selectedPods.size} 个 Pod...</div>`;
+
+            const pods = Array.from(selectedPods);
+
+            try {
+                const res = await fetch('/api/pods/restart', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        namespace: restartNs,
+                        pods: pods
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+                    resultDiv.classList.remove('running');
+                    resultDiv.classList.add('success');
+                    resultDiv.innerHTML = `<div style="color: var(--accent-green);">✓ ${data.message || '重启成功'}</div>`;
+                    showToast('重启成功');
+
+                    // Refresh pod list
+                    setTimeout(() => {
+                        const input = document.getElementById('restartServiceInput');
+                        loadRestartServicePods(input.value.trim());
+                    }, 2000);
+                } else {
+                    throw new Error(data.error || '重启失败');
+                }
+            } catch (e) {
+                resultDiv.classList.remove('running');
+                resultDiv.classList.add('error');
+                resultDiv.innerHTML = `<div style="color: var(--accent-red);">✗ ${e.message}</div>`;
+                showToast(e.message, 'error');
+            }
+        }
+
+        function showToast(msg, type = '') {
+            const t = document.getElementById('toast');
+            t.textContent = msg;
+            t.className = 'toast';
+            if (type) t.classList.add(type);
+            t.classList.add('show');
+            setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        function escapeHtml(text) {
+            const d = document.createElement('div');
+            d.textContent = text;
+            return d.innerHTML;
+        }
+
+        // Auto login if already logged in
+        try {
+            console.log('Checking auto login, k8s_logged_in:', localStorage.getItem('k8s_logged_in'));
+            if (localStorage.getItem('k8s_logged_in') === 'true') {
+                console.log('Auto login triggered');
+                document.getElementById('loginPage').classList.add('hidden');
+                document.getElementById('mainPage').classList.remove('hidden');
+                initApp();
+            } else {
+                console.log('Not auto logged in, showing login page');
+            }
+        } catch (e) {
+            console.error('Auto login error:', e);
+        }
+    </script>
+</body>
+</html>
