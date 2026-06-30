@@ -60,6 +60,17 @@ FRONTEND_SERVERS = {
     }
 }
 
+
+def _get_default_frontend_server() -> dict:
+    """
+    返回默认前端服务器配置。优先取 FRONTEND_SERVERS['default']，
+    缺失时退回到字典的第一个 entry。
+    """
+    return FRONTEND_SERVERS.get(
+        "default", FRONTEND_SERVERS[next(iter(FRONTEND_SERVERS))]
+    )
+
+
 # 服务与 Deployment 的映射关系（会被 infrastructure.json 覆盖）
 SERVICE_DEPLOYMENTS = {}
 
@@ -320,9 +331,7 @@ def run_ssh_command(remote_cmd: str, timeout: int = 60) -> tuple:
     Resolves the default frontend server via FRONTEND_SERVERS['default'],
     falling back to the first entry if 'default' is absent.
     """
-    frontend_server = FRONTEND_SERVERS.get(
-        "default", FRONTEND_SERVERS[list(FRONTEND_SERVERS.keys())[0]]
-    )
+    frontend_server = _get_default_frontend_server()
     target_host = frontend_server["host"]
     target_port = frontend_server["port"]
     target_user = frontend_server.get("user", "root")
@@ -360,7 +369,7 @@ def execute_frontend_deploy(package_name: str, task_id: str):
     logger.info(f"[FRONTEND DEPLOY] Zip path: {zip_path}")
 
     # 获取默认前端服务器配置
-    frontend_server = FRONTEND_SERVERS.get("default", FRONTEND_SERVERS[list(FRONTEND_SERVERS.keys())[0]])
+    frontend_server = _get_default_frontend_server()
     target_host = frontend_server["host"]
     target_port = frontend_server["port"]
     target_path = frontend_server["nginx_path"]
@@ -504,7 +513,7 @@ def execute_frontend_upload(zip_path: str, task_id: str):
             return
 
         # 获取前端服务器配置
-        frontend_server = FRONTEND_SERVERS.get("default", FRONTEND_SERVERS[list(FRONTEND_SERVERS.keys())[0]])
+        frontend_server = _get_default_frontend_server()
         target_host = frontend_server["host"]
         target_port = frontend_server["port"]
         target_path = frontend_server["nginx_path"]
