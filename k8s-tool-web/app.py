@@ -313,6 +313,12 @@ def run_ssh_command(remote_cmd: str, timeout: int = 60) -> tuple:
     """
     在默认前端服务器上执行一条远程命令。
     复用现有 run_command，保持返回类型一致 (stdout, stderr, returncode)。
+
+    Note: ``remote_cmd`` is passed to the remote shell verbatim. Callers
+    MUST shlex.quote() any untrusted values interpolated into the command.
+
+    Resolves the default frontend server via FRONTEND_SERVERS['default'],
+    falling back to the first entry if 'default' is absent.
     """
     frontend_server = FRONTEND_SERVERS.get(
         "default", FRONTEND_SERVERS[list(FRONTEND_SERVERS.keys())[0]]
@@ -324,7 +330,7 @@ def run_ssh_command(remote_cmd: str, timeout: int = 60) -> tuple:
     return run_command([
         'ssh', '-p', str(target_port),
         '-o', 'StrictHostKeyChecking=no',
-        '-o', 'ConnectTimeout=30',
+        '-o', 'ConnectTimeout=60',
         f'{target_user}@{target_host}',
         remote_cmd
     ], timeout=timeout)
