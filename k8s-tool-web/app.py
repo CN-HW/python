@@ -16,6 +16,7 @@ from typing import List
 from fastapi import FastAPI, Query, HTTPException, UploadFile, File, Form
 from fastapi.responses import HTMLResponse, StreamingResponse, JSONResponse
 from pydantic import BaseModel
+import shlex
 import zipfile
 import uvicorn
 
