@@ -368,20 +368,24 @@ def execute_frontend_deploy(package_name: str, task_id: str):
 
     logger.info(f"[FRONTEND DEPLOY] Target: {target_user}@{target_host}:{target_path}")
 
+    # 部署目标改为 nginx_path 下的同名子目录，便于多前端隔离
+    target_subdir = package_name
+    target_full_path = f'{target_path}/{target_subdir}'
+
     output_lines = []
     output_lines.append(f'Starting frontend deployment: {package_name}')
     output_lines.append(f'Package: {zip_path}')
-    output_lines.append(f'Target: {target_user}@{target_host}:{target_path}')
+    output_lines.append(f'Target: {target_user}@{target_host}:{target_full_path}')
     output_lines.append('')
 
     try:
         os.makedirs(temp_dir, exist_ok=True)
-        output_lines.append('[1/5] Creating temp directory... OK')
+        output_lines.append('[1/7] Creating temp directory... OK')
 
         stdout, stderr, code = run_command(['unzip', '-o', zip_path, '-d', temp_dir], timeout=60)
         if code != 0:
             raise Exception(f'Unzip failed: {stderr}')
-        output_lines.append('[2/5] Unzipping package... OK')
+        output_lines.append('[2/7] Unzipping package... OK')
 
         extract_dirs = os.listdir(temp_dir)
         if not extract_dirs:
@@ -393,21 +397,45 @@ def execute_frontend_deploy(package_name: str, task_id: str):
         else:
             files = extract_dirs
 
-        output_lines.append(f'[3/5] Extracted {len(files)} files')
+        output_lines.append(f'[3/7] Extracted {len(files)} files')
 
+        # 4. 删除旧目录（先清干净再部署，避免旧文件残留）
+        stdout, stderr, code = run_ssh_command(
+            f'rm -rf {shlex.quote(target_full_path)}',
+            timeout=60
+        )
+        if code != 0:
+            raise Exception(f'Remove old target dir failed: {stderr}')
+        output_lines.append(f'[4/7] Removing old target dir {target_full_path}... OK')
+
+        # 5. SCP 部署
         stdout, stderr, code = run_command([
             'scp', '-r', '-P', str(target_port), '-o', 'StrictHostKeyChecking=no', '-o', 'ConnectTimeout=60',
             content_dir + '/',
-            f'{target_user}@{target_host}:{target_path}/'
+            f'{target_user}@{target_host}:{target_full_path}/'
         ], timeout=300)
-        
+
         if code != 0:
             raise Exception(f'SCP transfer failed: {stderr}')
-        
-        output_lines.append('[4/5] Transferring files via SCP... OK')
-        output_lines.append('[5/5] Deployment completed!')
+
+        output_lines.append('[5/7] Transferring files via SCP... OK')
+
+        # 6. 设置权限（避免 nginx worker 读取权限不足）；chmod -R 可能耗时较长，给 300s
+        stdout, stderr, code = run_ssh_command(
+            f'chmod -R 755 {shlex.quote(target_full_path)}',
+            timeout=300
+        )
+        if code != 0:
+            raise Exception(
+                f'Files uploaded but chmod failed: {stderr}. '
+                f'手动执行: ssh -p {target_port} {target_user}@{target_host} '
+                f'"chmod -R 755 {target_full_path}"'
+            )
+        output_lines.append('[6/7] Setting permissions (chmod -R 755)... OK')
+
+        output_lines.append('[7/7] Deployment completed!')
         output_lines.append('')
-        output_lines.append('✓ Frontend deployed successfully to /usr/local/nginx/html')
+        output_lines.append(f'✓ Frontend deployed successfully to {target_full_path}')
         
         frontend_deploy_results[task_id] = {
             'status': 'success',
