@@ -309,6 +309,26 @@ def get_frontend_packages() -> tuple:
     logger.info(f"[FRONTEND] Total packages: {len(packages)}")
     return sorted(packages, key=lambda x: x['name']), None
 
+def run_ssh_command(remote_cmd: str, timeout: int = 60) -> tuple:
+    """
+    在默认前端服务器上执行一条远程命令。
+    复用现有 run_command，保持返回类型一致 (stdout, stderr, returncode)。
+    """
+    frontend_server = FRONTEND_SERVERS.get(
+        "default", FRONTEND_SERVERS[list(FRONTEND_SERVERS.keys())[0]]
+    )
+    target_host = frontend_server["host"]
+    target_port = frontend_server["port"]
+    target_user = frontend_server.get("user", "root")
+
+    return run_command([
+        'ssh', '-p', str(target_port),
+        '-o', 'StrictHostKeyChecking=no',
+        '-o', 'ConnectTimeout=30',
+        f'{target_user}@{target_host}',
+        remote_cmd
+    ], timeout=timeout)
+
 def execute_frontend_deploy(package_name: str, task_id: str):
     frontend_deploy_results[task_id] = {'status': 'running', 'output': '', 'error': ''}
     
