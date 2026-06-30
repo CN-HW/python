@@ -473,6 +473,10 @@ def execute_frontend_upload(zip_path: str, task_id: str):
     temp_extract_dir = f"/tmp/frontend_extract_{task_id}"
 
     try:
+        # 从 zip 文件名提取 package_name（去掉 .zip 后缀），用于子目录命名
+        zip_basename = os.path.basename(zip_path)
+        package_name = zip_basename[:-4] if zip_basename.endswith('.zip') else zip_basename
+
         # 解压
         with zipfile.ZipFile(zip_path, 'r') as zip_ref:
             zip_ref.extractall(temp_extract_dir)
@@ -506,24 +510,48 @@ def execute_frontend_upload(zip_path: str, task_id: str):
         target_path = frontend_server["nginx_path"]
         target_user = frontend_server.get("user", "root")
 
-        # SCP 到目标服务器
+        # 部署到 nginx_path 下的同名子目录
+        target_full_path = f'{target_path}/{package_name}'
+
+        # 1) 删除旧目录
+        stdout, stderr, code = run_ssh_command(
+            f'rm -rf {shlex.quote(target_full_path)}',
+            timeout=60
+        )
+        if code != 0:
+            raise Exception(f'Remove old target dir failed: {stderr}')
+
+        # 2) SCP 部署
         stdout, stderr, code = run_command([
             'scp', '-r', '-P', str(target_port),
             '-o', 'StrictHostKeyChecking=no',
             content_dir + '/',
-            f'{target_user}@{target_host}:{target_path}/'
+            f'{target_user}@{target_host}:{target_full_path}/'
         ], timeout=300)
 
         if code != 0:
             raise Exception(f'SCP failed: {stderr}')
 
+        # 3) 设置权限（避免 nginx worker 读取权限不足）；chmod -R 可能耗时较长，给 300s
+        stdout, stderr, code = run_ssh_command(
+            f'chmod -R 755 {shlex.quote(target_full_path)}',
+            timeout=300
+        )
+        if code != 0:
+            raise Exception(
+                f'Files uploaded but chmod failed: {stderr}. '
+                f'手动执行: ssh -p {target_port} {target_user}@{target_host} '
+                f'"chmod -R 755 {target_full_path}"'
+            )
+
         duration = time.time() - start_time
         frontend_deploy_results[task_id] = {
             'status': 'success',
-            'output': '前端部署成功',
+            'output': f'前端部署成功到 {target_full_path}',
             'completed_at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S'),
             'start_time': start_time,
-            'duration': duration
+            'duration': duration,
+            'target_path': target_full_path
         }
     except Exception as e:
         frontend_deploy_results[task_id] = {
