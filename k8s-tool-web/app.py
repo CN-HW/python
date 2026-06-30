@@ -71,6 +71,23 @@ def _get_default_frontend_server() -> dict:
     )
 
 
+def _validate_package_name(package_name: str) -> None:
+    """
+    验证 package_name 安全且非空，拒绝 path traversal 攻击。
+    抛出 Exception 让调用方统一处理（写入 frontend_deploy_results 错误状态）。
+    """
+    if not package_name or not package_name.strip():
+        raise Exception('Invalid package_name: cannot be empty')
+    if package_name != package_name.strip():
+        raise Exception('Invalid package_name: leading/trailing whitespace')
+    if '/' in package_name or '\\' in package_name:
+        raise Exception(f'Invalid package_name: contains path separator: {package_name!r}')
+    if package_name == '..' or package_name.startswith('../') or package_name.startswith('..\\') \
+            or '/..' in package_name or '\\..' in package_name \
+            or package_name.startswith('.'):
+        raise Exception(f'Invalid package_name: path traversal detected: {package_name!r}')
+
+
 # 服务与 Deployment 的映射关系（会被 infrastructure.json 覆盖）
 SERVICE_DEPLOYMENTS = {}
 
@@ -378,6 +395,7 @@ def execute_frontend_deploy(package_name: str, task_id: str):
     logger.info(f"[FRONTEND DEPLOY] Target: {target_user}@{target_host}:{target_path}")
 
     # 部署目标改为 nginx_path 下的同名子目录，便于多前端隔离
+    _validate_package_name(package_name)
     target_subdir = package_name
     target_full_path = f'{target_path}/{target_subdir}'
 
@@ -485,6 +503,7 @@ def execute_frontend_upload(zip_path: str, task_id: str):
         # 从 zip 文件名提取 package_name（去掉 .zip 后缀），用于子目录命名
         zip_basename = os.path.basename(zip_path)
         package_name = zip_basename[:-4] if zip_basename.endswith('.zip') else zip_basename
+        _validate_package_name(package_name)
 
         # 解压
         with zipfile.ZipFile(zip_path, 'r') as zip_ref:
